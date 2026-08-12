@@ -1,7 +1,7 @@
 #tracker header 
 print("*******STUDENT GRADES TRACKER********")
 #a function that display the student grader menu provided
-print("Welcome to my Student Grade Tarcker!")
+print("Welcome to my Student Grade Tracker!")
 print("Please do well to select an option from the menu below: ")
 
 def show_menu():
@@ -29,19 +29,43 @@ def add_assignment():
 
         return assignment
 
+
+
+
+
+class GradeTracker:
+    def __init__(self):
+          self.assignment = []
+
+    def get_assignment_input(self ,assignment):
+        self.assignment.append(assignment) #adding the assignments to the list
+
+    def list_assignments(self):
+        for assignment in self.assignments:
+              print("Subject:",assignment.subject)
+              print("Title:",assignment.title)
+              print("Score:",assignment.score)
+              print("Maximum_score:",assignment.maximun_score)
+
+
+              
+tracker = GradeTracker()
 show_menu()
 
-choice = input("Enter your prefered option(1,2,3,4,0) from the menu: ")
-if choice =="1":
+option = input("Enter your preferred option(1,2,3,4,0) from the menu: ")
+if option =="1":
     assignment = add_assignment()
     print("Assignment has been added successfully")
 
+elif option =="2":
+    tracker.list_assignments()
+
+elif option =="0":
+     print("You are out of the tracker,thank you for using the Student Grade Tracker!")
 
 
-class Grade_tracker:
-    def __init__(self):
-          self.assignments = []
-    def retrieve_assignment_input(self ,assignment):
-        self.assignment.append(assignment) #adding the assignments to the list
 
-    assignment = retrieve_assignment_input()
+
+
+
+     
