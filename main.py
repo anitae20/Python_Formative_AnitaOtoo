@@ -1,4 +1,4 @@
-from assignment import Assignment ,Homework, Exam
+from assignment import Homework, Exam
 from grade_tracker import GradeTracker
 
 
@@ -24,7 +24,18 @@ def  get_assignment_details():
         title = str(input("Enter the Title: "))
         score = float(input("Enter score: "))
         max_score = float(input("Enter your maximum score: "))
-        #this keeps asking until the score is withing the maximum so that i do not get error 
+        #this keeps asking until the score is withing the aximum so that i do not get error 
+
+        while score < 0 :
+            print("Score cannot be negative.")
+            score = float(input("Enter score again: "))
+
+            max_score = float(input("Enter maximum score: "))
+
+        while max_score <= 0:  #condition to make sure that maximum score is not less than zero
+            print("Maximum score must be greater than zero")
+            max_score = float(input("Enter maximum score again: "))
+
 
         while score > max_score:
             print("Score cannot be greater than the maximum score. ")
