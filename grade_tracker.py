@@ -40,7 +40,7 @@ class GradeTracker: #store all assignment object in one list
         elif choice =="2":
             assignment_type = input("Enter type (homework/exam): ")
 
-            for assignmet in self.assignments:
+            for assignment in self.assignments:
                 if assignment.type.lower() == assignment_type.lower():
                     self.display_assignment(assignment)
 
@@ -69,6 +69,8 @@ class GradeTracker: #store all assignment object in one list
         
         total_score = 0
         total_max_score = 0
+        #Here is a dictionary that stores the total score and maximum score for each subject.
+        subject_totals = {}
 
 
         highest_assignment =self.assignments[0] #use the first assignment as the starting point for both highest and lowest
@@ -77,8 +79,23 @@ class GradeTracker: #store all assignment object in one list
         #Add the scores and maximum scores of all assignments.
 
         for assignment in self.assignments:
+            subject = assignment.subject # introduced this to get the subject of the current assignment
+
+            if subject not in subject_totals:  #I use "not in" to check if the subject is not already in the dictionary.
+                subject_totals[subject] = [0, 0] #if subject not in subject_totals:  #I use "not in" to check if the subject is not already in the dictionary.
+
+            # this add the assignment score to the total score for that subject.
+            subject_totals[subject][0] += assignment.score
+
+            # this add the maximum score to the total maximum score for that subject.
+            subject_totals[subject][1] += assignment.max_score
+
+
+            
             total_score += assignment.score #added each assignment's score and maximum  score to get the totals.
             total_max_score +=assignment.max_score 
+
+        
 
             #comparing score to find the highest scoring assignment.
             if assignment.score > highest_assignment.score:
@@ -89,10 +106,7 @@ class GradeTracker: #store all assignment object in one list
             if assignment.score < lowest_assignment.score: 
                lowest_assignment = assignment
 
-       
-
         
-
 
 
         percentage = (total_score/total_max_score) * 100
@@ -105,14 +119,20 @@ class GradeTracker: #store all assignment object in one list
         self.display_assignment(lowest_assignment)
 
 
-
-
         print(f"Total Score:{ total_score}")
         print("Total Max Score:",total_max_score)
         print("Overall Percentage:{:.2f} %".format(percentage)) #I use .2f to make percentage display with two decimal places.
 
 
+        print("Subject Averages: ")
 
+        for subject in subject_totals: #go through each subject so i can calculate its percentage
+        
+            total = subject_totals[subject][0] #this gets the total score for the current subject.
+            maximum = subject_totals[subject][1] #gets the total maximum score for the current subject.
+
+            subject_percentage = (total/maximum) * 100 #calculate the subject of the current price
+            print("{}: {:.2f} %" .format(subject, subject_percentage))
   
 
 

@@ -41,7 +41,7 @@ def  get_assignment_details():
             print("Score cannot be greater than the maximum score. ")
             score = float(input("Enter score again: "))
 
-
+        #ask user for due date
         due_date = input("Enter due date (YYYY-MM-DD): ")
 
         return subject, title ,score ,max_score,due_date  #I return the information so I can use it to create the assignment

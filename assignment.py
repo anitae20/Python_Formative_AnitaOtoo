@@ -19,6 +19,3 @@ class Exam(Assignment):
 #super().__init__ to help access the parent methods of parent class
 
 
-homework = Homework("Maths", "Algebra", 80, 100, "2026-08-15")
-
-print(homework.type)
