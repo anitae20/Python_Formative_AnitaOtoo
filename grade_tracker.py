@@ -1,121 +1,110 @@
-#tracker header 
-print("*******STUDENT GRADES TRACKER********")
-#a function that display the student grader menu provided
-print("Welcome to my Student Grade Tracker!")
-print("Please do well to select an option from the menu below: ")
-
-def show_menu():
-    print("1.Add Assignment")
-    print("2.List Assignment")
-    print("3.Filter Assignment")
-    print("4.Grade Summary")
-    print("0.Exit")  
+from assignment import Assignment, Homework, Exam
 
 
-
-
-class Assignment:
-    def __init__(self, subject,title ,score ,maximum_score):
-        self.subject = subject
-        self.title = title 
-        self.score = score 
-        self.maximum_score = maximum_score
-
-def add_assignment():
-        subject = str(input("Enter the assignment subject: "))
-        title = str(input("Enter the title of the assignment: "))
-        score = float(input("Enter score: "))
-        maximum_score = float(input("Enter your maximum score: "))
-#adding due date 
-        assignment = Assignment(subject, title ,score,maximum_score)
-
-        return assignment # adding children class
-
-
-
-
-
-class GradeTracker:
+class GradeTracker: #store all assignment object in one list
     def __init__(self):
           self.assignments = []
 
     def add_assignment(self ,assignment):
         self.assignments.append(assignment) #adding the assignments to the list
 
+    def display_assignment(self,assignment): #Display all the information about one assignment
+        print("------------------------------------")
+        print("Subject:", assignment.subject)
+        print("Title:", assignment.title)
+        print("Score:", assignment.score)
+        print("Maximum Score:", assignment.max_score)
+        print("Due Date:", assignment.due_date)
+        print("Type:", assignment.type)
+
+
     def list_assignments(self):
+        #Go through each assignment and display its information.
         for assignment in self.assignments:
-              print("Subject:",assignment.subject)
-              print("Title:",assignment.title)
-              print("Score:",assignment.score)
-              print("Maximum_score:",assignment.maximum_score)
+            self.display_assignment(assignment)
+           
 
-    def filter_assignments(self):
-        subject = input("Enter the subject to filter by: ") 
+    def filter_assignments(self):#asking the user what they want to filter by 
+        print("1.Filter by subject")
+        print("2.Filter by type")
+        print("3.Filter by month")
 
-        for assignment in self.assignments:
-            if assignment.subject == subject:
-                print("Subject:",assignment.subject)
-                print("Title:",assignment.title)
-                print("Score:",assignment.score)
-                print("Maximum_score:",assignment.maximum_score)
+        choice = input("Choose a filter: ")
+        if choice == "1":
+            subject = input("Enter the subject: ")
 
-    def grade_summary(self):
+            for assignment in self.assignments:
+                if assignment.subject.lower() ==subject.lower(): 
+                     #introduces lower() makes both value lowercase so "Maths" and "math" are treates the same .
+                    self.display_assignment(assignment)
+
+        elif choice =="2":
+            assignment_type = input("Enter type (homework/exam): ")
+
+            for assignmet in self.assignments:
+                if assignment.type.lower() == assignment_type.lower():
+                    self.display_assignment(assignment)
+
+
+        elif choice == "3":
+            month = input("Enter month(YYY-MM-DD): ")
+            #check each assignment to find the ones matching the user's filter.
+
+            for assignment in self.assignments:
+                if assignment.due_date.startswith(month):
+                #startswith() checks whether the due date begins with the month entered by the user, such as "2025-10"
+             
+                   self.display_assignment(assignment)
+
+        else: # Informs the user when they enter a filter option that does not exist
+            print("Invalide filter choice")
+
+        
+
+
+    def show_summary(self):
         if len(self.assignments) == 0:
             print("Please add an assignment first.")
             return
 
         
         total_score = 0
-        total_maximum_score = 0
+        total_max_score = 0
+
+
+        highest_assignment =self.assignments[0] #use the first assignment as the starting point for both highest and lowest
+        lowest_assignment = self.assignment[0]  #them will compare the remaining assignment with it to find the actual highest and lowest.
+
+        #Add the scores and maximum scores of all assignments.
 
         for assignment in self.assignments:
-            total_score += assignment.score 
-            total_maximum_score +=assignment.maximum_score 
-        percentage = (total_score/total_maximum_score)*100
+            total_score += assignment.score #added each assignment's score and maximum  score to get the totals.
+            total_max_score +=assignment.max_score 
+
+            #comparing score to find the lowest scoring assignment.
+            if assignment.score > highest_assignment.score:
+                highest_assignment = assignment
+
+
+        percentage = (total_score/total_max_score) * 100
+
+        print("\n Highest Scoring Assignment:")
+        self.display_assignment(highest_assignment)
+ 
+
+        print("\nLower Scoring Assignment:")
+        self.display_assignment(lowest_assignment)
+
+
+
 
         print("Total Score:", total_score)
-        print("Total Maximum Score:",total_maximum_score)
-        print("Overall Percentage:",percentage,"%")
+        print("Total Max Score:",total_max_score)
+        print("Overall Percentage:{:.2f} %".format(percentage)) #I use .2f to make percentage display with two decimal places.
 
 
 
-              
-tracker = GradeTracker()  #tracker puts/stores the information 
-
-option = ""
-
-while option != "0":
-    show_menu()
+  
 
 
-    option = input(" Enter your preferred option(1,2,3,4,0) from the menu: ")
-    if option =="1":
-       assignment = add_assignment()
-       tracker.add_assignment(assignment)
-       print("Assignment has been added successfully")
-
-    elif option =="2":
-        if len(tracker.assignments) == 0:
-            print("Please add an assignment first.")
-        else:
-            tracker.list_assignments()
-    elif option =="3":
-        if len(tracker.assignments) == 0:
-            print("Please add an assignment first.")
-        else:
-            tracker.filter_assignments()
-
-    elif option =="4":
-        if len(tracker.assignments) == 0:
-            print("Please add an assignment first.")
-        else:
-            tracker.grade_summary()
-
-    elif option =="0":
-       print("You are out of the tracker,thank you for using the Student Grade Tracker!")
-
-    else:
-        print("Invalid Input,Kindly select options from menu")
-
-    
     
