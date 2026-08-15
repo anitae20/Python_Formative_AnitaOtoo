@@ -57,6 +57,7 @@ def main():
 
             # Create a Homework object using the information entered.
             assignment = Homework(subject,title,score,max_score,due_date)
+            
                 
 
             # Store the homework in the GradeTracker list.

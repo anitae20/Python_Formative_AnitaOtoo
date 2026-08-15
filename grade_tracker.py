@@ -1,5 +1,4 @@
-from assignment import Assignment, Homework, Exam
-
+from assignment import Assignment, Homework, Exam # using module to import childs of the parent class assignment.
 
 class GradeTracker: #store all assignment object in one list
     def __init__(self):
@@ -73,7 +72,7 @@ class GradeTracker: #store all assignment object in one list
 
 
         highest_assignment =self.assignments[0] #use the first assignment as the starting point for both highest and lowest
-        lowest_assignment = self.assignment[0]  #them will compare the remaining assignment with it to find the actual highest and lowest.
+        lowest_assignment = self.assignments[0]  #them will compare the remaining assignment with it to find the actual highest and lowest.
 
         #Add the scores and maximum scores of all assignments.
 
@@ -81,9 +80,19 @@ class GradeTracker: #store all assignment object in one list
             total_score += assignment.score #added each assignment's score and maximum  score to get the totals.
             total_max_score +=assignment.max_score 
 
-            #comparing score to find the lowest scoring assignment.
+            #comparing score to find the highest scoring assignment.
             if assignment.score > highest_assignment.score:
                 highest_assignment = assignment
+
+
+            #I compare each score with the current lowest score
+            if assignment.score < lowest_assignment.score: 
+               lowest_assignment = assignment
+
+       
+
+        
+
 
 
         percentage = (total_score/total_max_score) * 100
@@ -98,7 +107,7 @@ class GradeTracker: #store all assignment object in one list
 
 
 
-        print("Total Score:", total_score)
+        print(f"Total Score:{ total_score}")
         print("Total Max Score:",total_max_score)
         print("Overall Percentage:{:.2f} %".format(percentage)) #I use .2f to make percentage display with two decimal places.
 
