@@ -22,17 +22,17 @@ The program continues showing the menu using a `while` loop until the user choos
 ## Features
 
 The program allows the user to:
-- Add homework assignments
-- Add exam assignments
-- List all assignments
-- Filter assignments by subject
-- Filter assignments by type
-- Filter assignments by month
-- Calculate the overall percentage
-- Calculate the percentage for each subject
-- Display the highest-scoring assignment
-- Display the lowest-scoring assignment
-- Validate user input
+Add homework assignments
+Add exam assignments
+List all assignments
+Filter assignments by subject
+Filter assignments by type
+Filter assignments by month
+Calculate the overall percentage
+Calculate the percentage for each subject
+Display the highest-scoring assignment
+Display the lowest-scoring assignment
+Validate user input
 
 ## Project Structure made up of three different files making use of modality
 
